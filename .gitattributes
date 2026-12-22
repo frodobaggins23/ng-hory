@@ -1,0 +1,2 @@
+# Encrypted gallery output: never diff, merge or convert line endings.
+public/assets/gallery/** binary

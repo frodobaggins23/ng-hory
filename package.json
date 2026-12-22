@@ -12,9 +12,9 @@
     "lint:fix": "eslint \"src/**/*.{ts,html}\" --fix",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:scripts": "node --import tsx --test \"scripts/**/*.test.ts\"",
     "add-activity": "tsx ./scripts/add-activity.ts",
     "encrypt-gallery": "tsx ./scripts/encrypt-gallery.ts",
-    "predeploy": "npm run encrypt-gallery",
     "deploy": "vercel deploy --prod",
     "prepare": "husky"
   },
