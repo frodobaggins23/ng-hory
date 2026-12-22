@@ -62,3 +62,6 @@ src/environments/environment.development.ts
 .claude/custom_hook_scripts/tmp_files
 .playwright-mcp
 .claude-logs
+
+# Deployment
+.vercel
