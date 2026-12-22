@@ -14,6 +14,7 @@ import {
   openDraftPullRequest,
   pushBranch,
 } from './lib/git-publish';
+import { updateEncryptedGallery } from './lib/gallery-sync';
 
 // Assumes invocation from the repo root, same as the rest of the npm scripts.
 const REPO_ROOT = process.cwd();
@@ -141,6 +142,7 @@ function buildPrBody(added: AddedClimb[]): string {
 
 async function main() {
   const githubToken = requireEnv('GITHUB_TOKEN');
+  const galleryPassphrase = requireEnv('GALLERY_PASSPHRASE');
 
   assertCleanWorkingTree();
 
@@ -198,6 +200,9 @@ async function main() {
   console.log(`Creating branch ${branchName} and committing ${filesToCommit.length} file(s)...`);
   createBranch(branchName);
   commitFiles(filesToCommit, commitMessage);
+  // Commit the new photos' encrypted versions now, otherwise the pre-push
+  // hook would do it itself and abort this push.
+  await updateEncryptedGallery(REPO_ROOT, galleryPassphrase);
   pushBranch(branchName);
 
   console.log('Opening draft pull request...');
@@ -214,7 +219,7 @@ async function main() {
 
   console.log(`\nDone. ${added.length} climb(s) added: ${prUrl}`);
   console.log(
-    'Deploy is still manual - once merged, run `npm run deploy` when you are ready to go live.'
+    'Once merged, deploy as usual - the encrypted photos are already committed on this branch.'
   );
 }
 

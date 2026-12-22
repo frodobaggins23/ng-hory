@@ -1,7 +1,7 @@
 # Vercel CLI uploads everything NOT listed here, ignoring .gitignore
 # entirely once this file exists. public/assets/gallery/ (the encrypted
-# photos, generated locally by `npm run encrypt-gallery`) is gitignored but
-# deliberately NOT listed here - it has to reach Vercel's build.
+# photos, committed to git by the pre-push hook) is deliberately NOT listed
+# here - it has to reach Vercel's build.
 
 node_modules
 /dist

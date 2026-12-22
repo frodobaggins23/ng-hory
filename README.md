@@ -43,12 +43,24 @@ and [`scripts/encrypt-gallery.ts`](scripts/encrypt-gallery.ts).
 - `photos-raw/<imgFolder>/<file>.webp` holds the raw, unencrypted originals.
   It's gitignored and lives only on your machine - there is no second copy,
   so back it up yourself.
-- `npm run encrypt-gallery` reads `photos-raw/`, derives the key from
-  `GALLERY_PASSPHRASE` (your local, gitignored `.env`), and writes `.enc`
-  files into `public/assets/gallery/`. That output is also gitignored -
-  it never reaches git, only the Vercel deploy (see `.vercelignore`).
-- Rotating the passphrase means re-encrypting and redeploying everything,
-  since the key is derived directly from it.
+- The encrypted `.enc` files in `public/assets/gallery/` **are committed to
+  git**, so any machine (or Vercel itself) can build and deploy the site
+  without access to the raw photos or the passphrase.
+- The `pre-push` git hook (`scripts/pre-push-gallery.ts`) keeps them in sync:
+  on every `git push` it re-encrypts `photos-raw/` with `GALLERY_PASSPHRASE`
+  from your local, gitignored `.env`. If the result differs from what's
+  committed, it creates a `chore: Update encrypted gallery` commit on the
+  current branch and **aborts the push** - git can't add commits to a push
+  that's already running. Just run the same `git push` again.
+  - Encryption is deterministic (the IV is a keyed HMAC of the photo), so
+    unchanged photos produce byte-identical files and the hook only commits
+    real changes.
+  - On a clone without `photos-raw/` the hook does nothing. If `photos-raw/`
+    exists but `GALLERY_PASSPHRASE` is missing, the push is refused.
+- `npm run encrypt-gallery` does the same encryption by hand, without
+  committing.
+- Rotating the passphrase means re-encrypting everything (the next push
+  does it), since the key is derived directly from it.
 
 ## 🥾 Adding a new activity
 
@@ -71,9 +83,11 @@ To use it:
    renames the photos into `photos-raw/<mountain-slug>/`, asks for a
    one-line description, then writes and commits the data changes, pushes
    a branch, and opens a draft PR for you to review.
-4. Publishing to the live site is still a separate, manual step: merge the
-   PR, then run `npm run deploy` (encrypts the gallery, builds, and runs
-   `vercel deploy --prod`).
+   The encrypted versions of the new photos are committed to the same
+   branch before pushing, so it also needs `GALLERY_PASSPHRASE` in `.env`.
+4. Merge the PR and deploy. The encrypted gallery is already in git, so a
+   deploy from anywhere works (`npm run deploy` locally, or a Vercel
+   deployment from the repo).
 
 
 ## 🅰️ Angular CLI
@@ -100,5 +114,12 @@ To execute unit tests with the [Karma](https://karma-runner.github.io) test runn
 
 ```bash
 ng test
+```
+
+Tests for the Node scripts in `scripts/` (gallery encryption and the
+pre-push hook logic) use Node's built-in test runner:
+
+```bash
+npm run test:scripts
 ```
 
