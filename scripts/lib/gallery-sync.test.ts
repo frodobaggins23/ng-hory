@@ -127,4 +127,15 @@ describe('commitGalleryIfChanged', () => {
     assert.equal(git('show', '--name-only', '--format=', 'HEAD'), `${GALLERY}/a.enc`);
     assert.equal(git('status', '--porcelain'), 'M README.md\nA  staged.txt');
   });
+
+  it('unstages the gallery again when the commit itself fails', async () => {
+    const hookPath = path.join(repoDir, '.git', 'hooks', 'pre-commit');
+    await writeFile(hookPath, '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+    await writeFile(path.join(repoDir, GALLERY, 'b.enc'), 'b');
+
+    assert.throws(() => commitGalleryIfChanged(repoDir, GALLERY), /Could not commit/);
+
+    assert.equal(git('diff', '--cached', '--name-only'), '');
+    assert.equal(git('status', '--porcelain'), `?? ${GALLERY}/b.enc`);
+  });
 });
