@@ -19,7 +19,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "src/**/*.{ts,html,scss,css,json}": "prettier --write"
+    "src/**/*.{ts,html}": [
+      "prettier --write",
+      "eslint"
+    ],
+    "src/**/*.{scss,css,json}": "prettier --write"
   },
   "private": true,
   "overrides": {

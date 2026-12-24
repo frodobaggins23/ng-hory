@@ -83,9 +83,17 @@ export function commitGalleryIfChanged(repoRoot: string, galleryPath: string): b
   if (!status) return false;
 
   git(repoRoot, ['add', '--all', '--', galleryPath]);
-  // With a pathspec, git commit only records those paths (--only), so files
-  // the user staged elsewhere aren't swept into this commit.
-  git(repoRoot, ['commit', '-m', GALLERY_COMMIT_MESSAGE, '--', galleryPath]);
+  try {
+    // With a pathspec, git commit only records those paths (--only), so files
+    // the user staged elsewhere aren't swept into this commit.
+    git(repoRoot, ['commit', '-m', GALLERY_COMMIT_MESSAGE, '--', galleryPath]);
+  } catch (error) {
+    // Don't leave a half-done gallery update sitting in the index.
+    git(repoRoot, ['reset', '--quiet', '--', galleryPath]);
+    throw new Error(
+      `Could not commit the encrypted gallery (it is unstaged again): ${(error as Error).message}`
+    );
+  }
   return true;
 }
 
