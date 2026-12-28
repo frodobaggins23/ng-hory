@@ -38,7 +38,8 @@
     "undici@^5.0.0": "^6.28.1",
     "undici@^6.0.0": "^6.28.1",
     "@fastify/busboy": "^3.2.3",
-    "vite": "7.3.8"
+    "vite": "7.3.8",
+    "beasties": "^0.5.7"
   },
   "dependencies": {
     "@angular/animations": "^20.3.34",
