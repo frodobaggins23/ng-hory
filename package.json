@@ -26,6 +26,9 @@
     "src/**/*.{scss,css,json}": "prettier --write"
   },
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0"
+  },
   "overrides": {
     "qs": "^6.16.0",
     "zod": "^4.6.6",
