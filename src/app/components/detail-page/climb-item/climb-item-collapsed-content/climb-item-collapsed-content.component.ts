@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { IconComponent } from '../../../icon/icon.component';
 import { ClimbItemBadgeComponent } from '../climb-item-badge/climb-item-badge.component';
@@ -11,6 +11,7 @@ import { Climb } from '../../../../../data/types';
   imports: [IconComponent, ClimbItemBadgeComponent, ClimbItemStatsComponent, CzechDatePipe],
   templateUrl: './climb-item-collapsed-content.component.html',
   styleUrl: './climb-item-collapsed-content.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'block flex-1 min-w-0',
   },

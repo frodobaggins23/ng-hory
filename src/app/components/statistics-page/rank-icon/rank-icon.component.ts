@@ -1,5 +1,5 @@
 import { NgClass } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 export type Rank = 1 | 2 | 3 | 4 | 5;
 
@@ -7,6 +7,7 @@ export type Rank = 1 | 2 | 3 | 4 | 5;
   selector: 'app-statistics-rank-icon',
   imports: [NgClass],
   templateUrl: './rank-icon.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './rank-icon.component.scss',
 })
 export class RankIconComponent {

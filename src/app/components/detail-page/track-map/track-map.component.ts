@@ -7,6 +7,7 @@ import {
   ViewChild,
   inject,
   ViewContainerRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { MapTrackService } from '../../../services/map-track.service';
 import { MAPY_CZ_URL } from '../../../constants';
@@ -16,6 +17,7 @@ import { MAPY_CZ_URL } from '../../../constants';
   imports: [],
   templateUrl: './track-map.component.html',
   styleUrl: './track-map.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [MapTrackService],
 })
 export class TrackMapComponent implements AfterViewInit, OnDestroy {

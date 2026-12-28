@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RankingCardComponent } from '../ranking-card/ranking-card.component';
 import { SectionHeaderComponent } from '../section-header/section-header.component';
 import { MountainRankingStat } from '../../../services/statistics.service';
@@ -8,6 +8,7 @@ import { Rank } from '../rank-icon/rank-icon.component';
   selector: 'app-statistics-ranking-container',
   imports: [RankingCardComponent, SectionHeaderComponent],
   templateUrl: './ranking-container.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ranking-container.component.scss',
 })
 export class RankingContainerComponent {

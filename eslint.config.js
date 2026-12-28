@@ -24,7 +24,20 @@ const js = require('@eslint/js');
       },
       rules: {
         ...typescript.configs.recommended.rules,
-        ...angular.configs.recommended.rules,
+        // @angular-eslint 22 no longer ships configs on the plugin, so its
+        // former "recommended" set is listed here.
+        '@angular-eslint/contextual-lifecycle': 'error',
+        '@angular-eslint/no-empty-lifecycle-method': 'error',
+        '@angular-eslint/no-input-rename': 'error',
+        '@angular-eslint/no-inputs-metadata-property': 'error',
+        '@angular-eslint/no-output-native': 'error',
+        '@angular-eslint/no-output-on-prefix': 'error',
+        '@angular-eslint/no-output-rename': 'error',
+        '@angular-eslint/no-outputs-metadata-property': 'error',
+        '@angular-eslint/prefer-inject': 'error',
+        '@angular-eslint/prefer-standalone': 'error',
+        '@angular-eslint/use-pipe-transform-interface': 'error',
+        '@angular-eslint/use-lifecycle-interface': 'warn',
         // Add your custom rules here
         'no-undef': 'off',
         '@typescript-eslint/no-unused-vars': 'error',

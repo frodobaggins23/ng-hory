@@ -1,4 +1,4 @@
-import { Component, inject, AfterViewInit, Input } from '@angular/core';
+import { Component, inject, AfterViewInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { StatsCardComponent } from '../stats-card/stats-card.component';
 import { DOCUMENT, NgClass } from '@angular/common';
 import { StatsCardData } from '../statistics-page.utils';
@@ -9,6 +9,7 @@ type CardPosition = '1' | '2' | '3' | '4';
   selector: 'app-statistics-stats-card-container',
   imports: [StatsCardComponent, NgClass],
   templateUrl: './stats-card-container.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './stats-card-container.component.scss',
 })
 export class StatsCardContainerComponent implements AfterViewInit {

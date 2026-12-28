@@ -1,4 +1,12 @@
-import { Component, inject, Input, OnInit, SimpleChanges, OnChanges } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  OnInit,
+  SimpleChanges,
+  OnChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { NavComponent } from '../nav/nav.component';
 import { HeroComponent } from './hero/hero.component';
 import { getCurrentYear } from '../../utils';
@@ -34,6 +42,7 @@ import {
     NotEnoughDataComponent,
   ],
   templateUrl: './statistics-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './statistics-page.component.scss',
 })
 export class StatisticsPageComponent implements OnInit, OnChanges {

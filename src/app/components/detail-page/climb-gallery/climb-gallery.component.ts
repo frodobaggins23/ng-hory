@@ -1,4 +1,13 @@
-import { Component, Input, OnInit, OnDestroy, inject, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  OnDestroy,
+  inject,
+  ViewChild,
+  ElementRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 
 import { ImageService } from '../../../services/image.service';
 import { OverlayService } from '../../../services/overlay.service';
@@ -10,6 +19,7 @@ import { IconComponent } from '../../icon/icon.component';
   standalone: true,
   imports: [IconComponent],
   templateUrl: './climb-gallery.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './climb-gallery.component.scss',
 })
 export class ClimbGalleryComponent implements OnInit, OnDestroy {

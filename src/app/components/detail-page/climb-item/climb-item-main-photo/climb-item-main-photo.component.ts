@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { IconComponent } from '../../../icon/icon.component';
 import { ClimbItemBadgeComponent } from '../climb-item-badge/climb-item-badge.component';
@@ -9,6 +9,7 @@ import { Climb } from '../../../../../data/types';
   imports: [IconComponent, ClimbItemBadgeComponent],
   templateUrl: './climb-item-main-photo.component.html',
   styleUrl: './climb-item-main-photo.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'block',
   },

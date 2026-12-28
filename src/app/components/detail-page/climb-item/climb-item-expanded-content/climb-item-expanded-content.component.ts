@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { TrackMapComponent } from '../../track-map/track-map.component';
 import { ClimbGalleryComponent } from '../../climb-gallery/climb-gallery.component';
@@ -10,6 +10,7 @@ import { TracksService } from '../../../../tracks.service';
   imports: [TrackMapComponent, ClimbGalleryComponent],
   templateUrl: './climb-item-expanded-content.component.html',
   styleUrl: './climb-item-expanded-content.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'block w-full',
   },

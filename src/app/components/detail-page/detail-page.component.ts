@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NavComponent } from '../nav/nav.component';
 import { HeroComponent } from './hero/hero.component';
 import { StatsCardComponent } from './stats-card/stats-card.component';
@@ -24,6 +24,7 @@ import { Climb } from '../../../data/types';
     ClimbHistoryComponent,
   ],
   templateUrl: './detail-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './detail-page.component.scss',
 })
 export class DetailPageComponent {

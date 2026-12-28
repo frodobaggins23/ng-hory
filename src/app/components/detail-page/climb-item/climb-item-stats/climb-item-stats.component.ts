@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { IconComponent } from '../../../icon/icon.component';
 import { DistancePipe } from '../../../../pipes/distance.pipe';
@@ -13,6 +13,7 @@ import { calculateCPI } from '../../../../utils/climb-performance.utils';
   imports: [IconComponent, DistancePipe, DurationPipe, HeartRatePipe, ElevationPipe],
   templateUrl: './climb-item-stats.component.html',
   styleUrl: './climb-item-stats.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'flex flex-wrap items-center',
   },

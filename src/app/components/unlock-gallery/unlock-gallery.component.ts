@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { IconComponent } from '../icon/icon.component';
 import { FormsModule } from '@angular/forms';
 
@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
   selector: 'app-unlock-gallery',
   imports: [IconComponent, FormsModule],
   templateUrl: './unlock-gallery.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './unlock-gallery.component.scss',
 })
 export class UnlockGalleryComponent {
