@@ -6,6 +6,7 @@ import {
   OnDestroy,
   OnChanges,
   SimpleChanges,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { IconName, IconService } from '../../services/icon.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -28,6 +29,7 @@ export type IconColor =
   selector: 'app-icon',
   imports: [],
   templateUrl: './icon.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './icon.component.scss',
 })
 export class IconComponent implements OnInit, OnDestroy, OnChanges {

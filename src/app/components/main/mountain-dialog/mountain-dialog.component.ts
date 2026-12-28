@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 import { IconComponent } from '../../icon/icon.component';
 
@@ -11,6 +11,7 @@ export interface MountainStatistic {
   selector: 'app-main-mountain-dialog',
   imports: [IconComponent],
   templateUrl: './mountain-dialog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './mountain-dialog.component.scss',
 })
 export class MountainDialogComponent {

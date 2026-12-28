@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { SectionHeaderComponent } from '../section-header/section-header.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import {
@@ -12,6 +12,7 @@ import {
   selector: 'app-statistics-cumulative-elevation-chart',
   imports: [SectionHeaderComponent, NgxChartsModule],
   templateUrl: './cumulative-elevation-chart.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cumulative-elevation-chart.component.scss',
 })
 export class CumulativeElevationChartComponent implements OnChanges {

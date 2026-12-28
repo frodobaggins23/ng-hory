@@ -1,4 +1,11 @@
-import { AfterViewInit, Component, DestroyRef, inject, ViewContainerRef } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  DestroyRef,
+  inject,
+  ViewContainerRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { MAPY_CZ_URL } from '../../../constants';
@@ -17,6 +24,7 @@ import { Router } from '@angular/router';
   selector: 'app-main-map',
   imports: [MountainDialogComponent],
   templateUrl: './main-map.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main-map.component.scss',
 })
 export class MainMapComponent implements AfterViewInit {

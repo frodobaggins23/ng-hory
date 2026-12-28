@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, inject, signal } from '@angular/core';
+import { Component, Input, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { Climb } from '../../../../data/types';
 import { ImageService } from '../../../services/image.service';
@@ -15,6 +15,7 @@ import { ClimbItemExpandedContentComponent } from './climb-item-expanded-content
   ],
   templateUrl: './climb-item.component.html',
   styleUrl: './climb-item.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     class: 'block w-full',
   },

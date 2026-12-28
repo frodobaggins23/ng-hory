@@ -1,4 +1,4 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { IconComponent } from '../../icon/icon.component';
 import { MountainStateService } from '../../../services/mountain-state.service';
 import { StatisticsService } from '../../../services/statistics.service';
@@ -9,6 +9,7 @@ import { MountainName } from '../../../../data/types';
   selector: 'app-detail-page-hero',
   imports: [IconComponent],
   templateUrl: './hero.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hero.component.scss',
 })
 export class HeroComponent {

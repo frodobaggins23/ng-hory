@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IconComponent } from '../../../icon/icon.component';
 
 @Component({
   selector: 'app-map-legend',
   imports: [IconComponent],
   templateUrl: './map-legend.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './map-legend.component.scss',
 })
 export class MapLegendComponent {

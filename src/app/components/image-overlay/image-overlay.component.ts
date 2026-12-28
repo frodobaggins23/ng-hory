@@ -6,6 +6,7 @@ import {
   HostListener,
   inject,
   OnInit,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 
 import { RequestService } from '../../request.service';
@@ -16,6 +17,7 @@ import { forkJoin } from 'rxjs';
   standalone: true,
   imports: [],
   templateUrl: './image-overlay.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './image-overlay.component.scss',
 })
 export class ImageOverlayComponent implements OnInit {

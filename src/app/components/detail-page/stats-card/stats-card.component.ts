@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { IconColor, IconComponent } from '../../icon/icon.component';
 import { IconName } from '../../../services/icon.service';
 
@@ -8,6 +8,7 @@ type CardColor = 'orange' | 'amber' | 'stone' | 'rose';
   selector: 'app-stats-card',
   imports: [IconComponent],
   templateUrl: './stats-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './stats-card.component.scss',
 })
 export class StatsCardComponent {
